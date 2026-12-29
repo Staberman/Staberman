@@ -59,17 +59,28 @@ I also audit open-source agent tooling and MCP servers (see Security below). A f
 
 ## Contributions
 
-- **[Tomari](https://github.com/elrincondeldev/tomari)** (macOS, Swift): Claude Code sessions as little creatures on the edge of the screen. I made it usable with plain terminal sessions, without the desktop app ([merged](https://github.com/elrincondeldev/tomari/pulls?q=is%3Apr+author%3AStaberman+is%3Amerged)), and have more PRs open: a hotkey to jump to a waiting session, chimes, per-project colors.
-- **[AsoBeast](https://github.com/AsoBeast/asobeast)** (TypeScript): open-source ASO and keyword rank tracking for the App Store and Google Play. I fixed error states in the web app so a failed load says what failed ([merged](https://github.com/AsoBeast/asobeast/pulls?q=is%3Apr+author%3AStaberman+is%3Amerged)).
-- **In review:** PRs to [mcp-toolbox](https://github.com/googleapis/mcp-toolbox/pull/4540), [rtk](https://github.com/rtk-ai/rtk/pull/5123), [pgschema](https://github.com/pgplex/pgschema/pulls?q=is%3Apr+author%3AStaberman), [concord](https://github.com/chojs23/concord/pull/442) and [better-claude](https://github.com/midudev/better-claude/pulls?q=is%3Apr+author%3AStaberman).
+- **[canirun.ai](https://github.com/midudev/canirun.ai)** (midudev, TypeScript): checks which AI models your hardware can run. I fixed the speed estimates that dropped to 0 tok/s when the browser masks the GPU ([#62](https://github.com/midudev/canirun.ai/pull/62)).
+- **[better-claude](https://github.com/midudev/better-claude)** (midudev, TypeScript): plugins for Claude Code. On Linux, image-preview could run a project's own `tkinter.py` as soon as a session started; I closed that ([#66](https://github.com/midudev/better-claude/pull/66)). The narrator's support for the Claude desktop app is [based on my PR](https://github.com/midudev/better-claude/commit/ce61e1f).
+- **[mcp-server-kubernetes](https://github.com/Flux159/mcp-server-kubernetes)** (TypeScript): a single `kubectl --watch` or `logs --follow` call never returned and stalled the server for every client. Both are now refused with a clear error ([#404](https://github.com/Flux159/mcp-server-kubernetes/pull/404)).
+- **[MemPalace](https://github.com/MemPalace/mempalace)** (Python): memory for AI agents. Rebuilding a palace left its journal and state folder behind; now they are copied over, with private permissions ([#3059](https://github.com/MemPalace/mempalace/pull/3059)).
+- **[Tomari](https://github.com/elrincondeldev/tomari)** (macOS, Swift): Claude Code and Codex sessions as little creatures on the edge of the screen. I made it usable with plain terminal sessions and added per-project colors, a chime for sessions waiting on you, and the time in the current state on hover ([merged](https://github.com/elrincondeldev/tomari/pulls?q=is%3Apr+author%3AStaberman+is%3Amerged)).
+- **[AsoBeast](https://github.com/AsoBeast/asobeast)** (TypeScript): open-source ASO and keyword rank tracking for the App Store and Google Play. I added keyword ideas from a tracked keyword, a 30-day trend, and how many five-star ratings it takes to reach a target average, and fixed failed loads that didn't say what failed ([merged](https://github.com/AsoBeast/asobeast/pulls?q=is%3Apr+author%3AStaberman+is%3Amerged)).
+- **Smaller fixes merged in** [Dagu](https://github.com/dagucloud/dagu), [Concord](https://github.com/chojs23/concord), [clauth](https://github.com/uwuclxdy/clauth), [agentring](https://github.com/mutonby/agentring), [SuggestArr](https://github.com/giuseppe99barchetta/SuggestArr) and [dotenv-codegen](https://github.com/xabierlameiro/dotenv-codegen).
+- **In review:** PRs to [mcp-toolbox](https://github.com/googleapis/mcp-toolbox/pull/4540), [rtk](https://github.com/rtk-ai/rtk/pull/5123) and [Tomari](https://github.com/elrincondeldev/tomari/pulls?q=is%3Apr+author%3AStaberman+is%3Aopen).
 
 ---
 
 ## Security
 
-I audit open-source AI agent tooling and Model Context Protocol (MCP) servers, and report what I find through each project's coordinated-disclosure channel. The work is about security-control bypasses: a read-only flag that a crafted string slips past, a tool allow-list that a parser disagrees with, an SSRF guard that checks the wrong host. Details stay private until the maintainer publishes the advisory, so most of this isn't linkable yet. Credited advisories will appear here as they go public.
+I audit open-source AI agent tooling and Model Context Protocol (MCP) servers, and report what I find through each project's coordinated-disclosure channel. The work is about security-control bypasses: a read-only flag that a crafted string slips past, a tool allow-list that a parser disagrees with, an SSRF guard that checks the wrong host. Details stay private until the maintainer publishes the advisory, so some of this isn't linkable yet. Credited advisories appear here as they go public.
 
-What's public today: a fix PR to **[mcp-toolbox](https://github.com/googleapis/mcp-toolbox/pull/4540)** (Google) closing an RDF-injection hole in the Dgraph source.
+What's public today:
+
+- **[Agent Mesh](https://github.com/google/agentmesh)** (Google, Go): credited reporter on three high-severity advisories, all fixed in v0.3.0.
+  - [GHSA-qp8f-gxq7-x6h9](https://github.com/google/agentmesh/security/advisories/GHSA-qp8f-gxq7-x6h9): MCP tool-authorization bypass through a client-supplied header the gateway trusted over the request body.
+  - [GHSA-g9hr-vm84-pjjr](https://github.com/google/agentmesh/security/advisories/GHSA-g9hr-vm84-pjjr): MCP tool-authorization bypass through case-insensitive JSON keys that the gateway and the backend read differently.
+  - [GHSA-2g97-3v45-p9f4](https://github.com/google/agentmesh/security/advisories/GHSA-2g97-3v45-p9f4): two public endpoints that returned the upstream credential to the caller.
+- **[mcp-toolbox](https://github.com/googleapis/mcp-toolbox/pull/4540)** (Google): a fix PR, in review, closing an RDF-injection hole in the Dgraph source.
 
 ---
 
