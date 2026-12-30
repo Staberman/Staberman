@@ -17,7 +17,7 @@ Co-founder of **[Staberman](https://staberman.com.ar)**, a software studio. <sub
 
 I build AI agent tooling and the products around it, and I run the infrastructure under both.
 
-- **Security:** credited on three high-severity advisories in Google's Agent Mesh.
+- **Security:** credited as a finder on three high-severity CVEs in Google's Agent Mesh.
 - **Open source:** fixes merged in midudev's canirun.ai and better-claude, mcp-server-kubernetes and MemPalace.
 - **Products:** a wallet-pass loyalty platform in production, and three iOS apps.
 
@@ -29,10 +29,10 @@ I audit open-source AI agent tooling and Model Context Protocol (MCP) servers, a
 
 What's public today:
 
-- **[Agent Mesh](https://github.com/google/agentmesh)** (Google, Go): credited reporter on three high-severity advisories, all fixed in v0.3.0.
-  - [GHSA-qp8f-gxq7-x6h9](https://github.com/google/agentmesh/security/advisories/GHSA-qp8f-gxq7-x6h9): MCP tool-authorization bypass through a client-supplied header the gateway trusted over the request body.
-  - [GHSA-g9hr-vm84-pjjr](https://github.com/google/agentmesh/security/advisories/GHSA-g9hr-vm84-pjjr): MCP tool-authorization bypass through case-insensitive JSON keys that the gateway and the backend read differently.
-  - [GHSA-2g97-3v45-p9f4](https://github.com/google/agentmesh/security/advisories/GHSA-2g97-3v45-p9f4): two public endpoints that returned the upstream credential to the caller.
+- **[Agent Mesh](https://github.com/google/agentmesh)** (Google, Go): credited as a finder on three high-severity CVEs, all fixed in v0.3.0.
+  - [CVE-2026-158226](https://www.cve.org/CVERecord?id=CVE-2026-158226) ([GHSA-qp8f-gxq7-x6h9](https://github.com/google/agentmesh/security/advisories/GHSA-qp8f-gxq7-x6h9)): MCP tool-authorization bypass through a client-supplied header the gateway trusted over the request body.
+  - [CVE-2026-158227](https://www.cve.org/CVERecord?id=CVE-2026-158227) ([GHSA-g9hr-vm84-pjjr](https://github.com/google/agentmesh/security/advisories/GHSA-g9hr-vm84-pjjr)): MCP tool-authorization bypass through case-insensitive JSON keys that the gateway and the backend read differently.
+  - [CVE-2026-158228](https://www.cve.org/CVERecord?id=CVE-2026-158228) ([GHSA-2g97-3v45-p9f4](https://github.com/google/agentmesh/security/advisories/GHSA-2g97-3v45-p9f4)): two public endpoints that returned the upstream credential to the caller.
 - **[mcp-toolbox](https://github.com/googleapis/mcp-toolbox/pull/4540)** (Google): a fix PR, in review, closing an RDF-injection hole in the Dgraph source.
 
 ---
