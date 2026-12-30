@@ -13,7 +13,7 @@
 
 # Lautaro Antúnez, AI Stack Engineer
 
-Founder of **[Staberman](https://staberman.com.ar)**, a one-person studio. <sub>(Lautaro Antunez, for keyboards without the accent.)</sub>
+Co-founder of **[Staberman](https://staberman.com.ar)**, a software studio. <sub>(Lautaro Antunez, for keyboards without the accent.)</sub>
 
 An AI Stack Engineer owns the whole path an AI feature travels: the agent tooling and MCP servers, the LLM calls inside a product, and the apps, databases and servers it all runs on. That is how I work. I build the agent tooling and the products around it, and I run the infrastructure under both, so nothing gets handed off halfway.
 
